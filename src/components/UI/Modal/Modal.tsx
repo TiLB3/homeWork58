@@ -1,12 +1,15 @@
 import BackDrop from "../BackDrop/BackDrop.tsx";
+import type {IConfig} from "../../../types";
 
 interface Props extends React.PropsWithChildren {
   show: boolean;
   title?: string;
   closeModal?: () => void;
+  configuration?: IConfig[];
 }
 
-const Modal: React.FC<Props> = ({title , show = false, children, closeModal}) => {
+const Modal: React.FC<Props> = ({title , show = false, children, closeModal,configuration}) => {
+
   return (
     <>
       <BackDrop show={show} closeModal={closeModal}/>
@@ -33,6 +36,13 @@ const Modal: React.FC<Props> = ({title , show = false, children, closeModal}) =>
             </div>
             <div className="modal-body">
               {children}
+              {configuration && (
+                <>
+                  {configuration.map((val,index) => (
+                    <button key={index} className={`btn ${"btn-" + val.type} me-3`} type={"button"} onClick={val.onClick}>{val.label}</button>
+                  ))}
+                </>
+              )}
             </div>
           </div>
         </div>
