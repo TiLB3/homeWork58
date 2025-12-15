@@ -6,7 +6,7 @@ interface Props extends React.PropsWithChildren {
   closeModal?: () => void;
 }
 
-const Modal: React.FC<Props> = ({title,show = false, children, closeModal}) => {
+const Modal: React.FC<Props> = ({title , show = false, children, closeModal}) => {
   return (
     <>
       <BackDrop show={show} closeModal={closeModal}/>
@@ -25,12 +25,13 @@ const Modal: React.FC<Props> = ({title,show = false, children, closeModal}) => {
           }
         }
       >
-        <div className="modal-dialog"  style={{width: "500px", height: "300px",}}>
-          <div className="modal-content" style={{height:'100%'}}>
-            <div className="modal-header">
+        <div className="modal-dialog">
+          <div className="modal-content p-3">
+            <div className="modal-header d-flex align-items-center justify-content-between">
               <h1 className={"modal-title fs-5 text-center"}>{title}</h1>
+              <button className={"btn btn-close"} type={"button"} onClick={closeModal}></button>
             </div>
-            <div className="mx-2">
+            <div className="modal-body">
               {children}
             </div>
           </div>

@@ -3,7 +3,7 @@ interface Props {
   closeModal?: () => void;
 }
 
-const BackDrop: React.FC<Props> = ({show,closeModal}) => {
+const BackDrop: React.FC<Props> = ({show, closeModal}) => {
   return (
     <div
       onClick={closeModal}
