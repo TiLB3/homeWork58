@@ -8,7 +8,7 @@ const App = () => {
   const [showModal, setShow] = useState<boolean>(false);
 
   const onCloseModal = () => setShow(prev => !prev);
-  const closeAlert = () => ((isClick: boolean) => {
+  const closeAlert = ((isClick: boolean) => {
     return !isClick;
   });
 
